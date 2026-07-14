@@ -10,7 +10,7 @@ class Carrito{
     agregar(producto,cantidad){
         if(producto.hayStock(cantidad)){
             this.items.push({producto: producto,cantidad: cantidad});
-            log(`Confirmado! se agrego ${cantidad} ${producto.nombre} al carrito`);
+            console.log(`Confirmado! se agrego ${cantidad} ${producto.nombre} al carrito`);
         } else {
             console.log(`Sin Stock`);   
         }
@@ -23,26 +23,28 @@ class Carrito{
     //     }
     // }
     subtotal(){
-        let subtotal = 0;
+        this.subtotal = 0;
         for (let item of this.items) {
-            subtotal += item.producto.precio * item.cantidad;
+            this.subtotal += item.producto.precio * item.cantidad;
         }
-        return subtotal;
+        return this.subtotal;
     }
-    total(subtotal,descuento=10,esVip){
-        if(esVip){
-            const total = calcularDescuento(subtotal,descuento);
+    total(){
+        if(this.usuario.esVip){
+            const total = calcularDescuento(this.subtotal);
             return total;
         } else {
-            return subtotal;
+            return this.subtotal;
         }
     }
     recibo(total){
         console.log(
             this.usuario.saludo()+"\n"+
             this.items.map(item => `Nombre: ${item.producto.nombre}, Cantidad: ${item.cantidad}, Precio: ${formatearPrecio(item.producto.precio)}`)
-            .join("\n") + 
+            .join("\n") + "\n" +
             `Total: ${formatearPrecio(total)}`
         );
     }
 }
+
+module.exports = Carrito;

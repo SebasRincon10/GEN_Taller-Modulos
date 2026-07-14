@@ -7,8 +7,8 @@ function esEmailValido(email) {
     return patron.test(email);
 }
 
-function calcularDescuento(precio, porcentaje) {
-    const descuento = precion * (porcentaje / 100);
+function calcularDescuento(precio) {
+    const descuento = precio * (10 / 100);
     return precio - descuento;
 }
 
