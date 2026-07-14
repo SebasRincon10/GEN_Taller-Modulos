@@ -23,21 +23,22 @@ class Carrito{
     //     }
     // }
     subtotal(){
-        this.subtotal = 0;
+         let subtotal = 0;
         for (let item of this.items) {
-            this.subtotal += item.producto.precio * item.cantidad;
+            subtotal += item.producto.precio * item.cantidad;
         }
-        return this.subtotal;
+        return subtotal;
     }
     total(){
         if(this.usuario.esVip){
-            const total = calcularDescuento(this.subtotal);
+            const total = calcularDescuento(this.subtotal());
             return total;
         } else {
-            return this.subtotal;
+            return this.subtotal();
         }
     }
-    recibo(total){
+    recibo(){
+        const total = this.total();
         console.log(
             this.usuario.saludo()+"\n"+
             this.items.map(item => `Nombre: ${item.producto.nombre}, Cantidad: ${item.cantidad}, Precio: ${formatearPrecio(item.producto.precio)}`)
